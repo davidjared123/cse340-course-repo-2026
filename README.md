@@ -11,6 +11,15 @@ El sitio cuenta con una arquitectura MVC conectada a PostgreSQL que renderiza di
 - **Organizations (`/organizations`):** Directorio de organizaciones comunitarias y fundaciones asociadas extraídas dinámicamente de la base de datos (`public.organization`).
 - **Service Projects (`/projects`):** Catálogo de proyectos de voluntariado activos con sus fechas y organizaciones patrocinadoras vinculadas mediante llaves foráneas (`public.project` + `JOIN` con `organization`).
 - **Categories (`/categories`):** Clasificación de oportunidades de servicio gestionadas mediante relaciones muchos a muchos (`public.category` y `public.project_category`).
+- **Formularios de administración:** Crear/editar organizaciones, proyectos y categorías, y asignar categorías a proyectos, con validación en servidor (`express-validator`) y mensajes flash.
+- **Autenticación y autorización:** Registro, login/logout con sesiones (`express-session`) y contraseñas con `bcrypt`. Roles `user` y `admin`; las rutas de administración usan `requireRole('admin')`.
+- **Dashboard (`/dashboard`):** Datos de la cuenta, panel de administrador (para admins) y la lista de proyectos en los que el usuario es voluntario.
+- **Usuarios registrados (`/users`):** Listado solo para administradores.
+- **Voluntariado (W06):** Los usuarios con sesión iniciada pueden apuntarse como voluntarios desde el detalle de un proyecto (`/project/:id/volunteer`) y quitarse (`/project/:id/unvolunteer`), tanto desde el proyecto como desde el dashboard. Las dos rutas están protegidas con `requireLogin`. La relación muchos a muchos se guarda en la tabla `public.project_volunteer`.
+
+### Cuenta de administrador de prueba
+- Email: `admin@example.com`
+- Password: `cse340!`
 
 ## Tecnologías Utilizadas (Stack)
 - **Entorno de Ejecución:** Node.js (ES Modules)
@@ -43,7 +52,7 @@ El sitio cuenta con una arquitectura MVC conectada a PostgreSQL que renderiza di
    ```
 
 4. Configura la base de datos:
-   Ejecuta el script SQL ubicado en `src/setup.sql` en tu instancia de PostgreSQL (usando pgAdmin o la consola SQL de Render) para crear las tablas (`organization`, `project`, `category`, `project_category`) e insertar los datos iniciales.
+   Ejecuta el script SQL ubicado en `src/setup.sql` en tu instancia de PostgreSQL (usando pgAdmin o la consola SQL de Render) para crear las tablas (`organization`, `project`, `category`, `project_category`, `roles`, `users`, `project_volunteer`) e insertar los datos iniciales.
 
 5. Inicia el servidor de desarrollo:
    ```bash
