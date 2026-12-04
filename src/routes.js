@@ -17,6 +17,8 @@ import {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
+    processAddVolunteer,
+    processRemoveVolunteer,
     projectValidation
 } from './controllers/projects.js';
 import { 
@@ -72,6 +74,8 @@ router.get('/projects', showProjectsPage);
 router.get('/new-project', requireRole('admin'), showNewProjectForm);
 router.post('/new-project', requireRole('admin'), projectValidation, processNewProjectForm);
 router.get('/project/:id', showProjectDetailsPage);
+router.get('/project/:id/volunteer', requireLogin, processAddVolunteer);
+router.get('/project/:id/unvolunteer', requireLogin, processRemoveVolunteer);
 router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
 router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);
 

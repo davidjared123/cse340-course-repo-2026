@@ -1,5 +1,6 @@
 :root {
     --teal: #128293;
+    --navy: #0e6371;
     --orange: #ef5a42;
     --orange-dark: #d44833;
     --bg-light: #f4f7f6;
@@ -379,6 +380,175 @@ footer {
     background-color: #e0f2fe;
     color: #0369a1;
     border: 1px solid #bae6fd;
+}
+
+.badge-volunteer {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    margin-right: 0.5rem;
+}
+
+/* Project Details & Volunteer Feature (W06 Assignment) */
+.detail-container,
+.dashboard-container {
+    max-width: 900px;
+    margin: 2.5rem auto 3.5rem;
+    padding: 0 1.5rem;
+}
+
+.detail-container h1,
+.dashboard-container h1 {
+    color: var(--teal);
+    margin-bottom: 1.25rem;
+    text-align: left;
+}
+
+.detail-description {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.detail-meta {
+    background: var(--bg-light);
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.detail-meta a,
+.table-link {
+    color: var(--teal);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.detail-meta a:hover,
+.table-link:hover {
+    text-decoration: underline;
+}
+
+.volunteer-box {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.volunteer-status,
+.volunteer-prompt {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.volunteer-actions,
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.volunteer-box .volunteer-actions {
+    margin-bottom: 0;
+}
+
+.btn-volunteer {
+    background-color: var(--orange);
+}
+
+.btn-volunteer:hover {
+    background-color: var(--orange-dark);
+}
+
+.btn-danger {
+    background-color: #dc2626;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-secondary {
+    background-color: #475569;
+}
+
+.btn-secondary:hover {
+    background-color: #334155;
+}
+
+.btn-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.875rem;
+}
+
+.categories-section {
+    margin-top: 2rem;
+}
+
+.categories-section h3 {
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+}
+
+/* Dashboard Layout */
+.profile-card,
+.admin-section {
+    background: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--teal);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.profile-card h2,
+.volunteered-projects-section h2,
+.admin-section h2 {
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+}
+
+.volunteered-projects-section {
+    margin-bottom: 2rem;
+}
+
+.empty-state {
+    background: var(--bg-light);
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.empty-state p {
+    margin-bottom: 1rem;
+    color: #475569;
+}
+
+.dashboard-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.logout-link {
+    color: #dc2626;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.logout-link:hover {
+    text-decoration: underline;
 }
 
 /* Diseño Responsivo para Móviles */

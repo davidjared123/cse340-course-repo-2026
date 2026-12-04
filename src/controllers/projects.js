@@ -3,7 +3,10 @@ import {
     getUpcomingProjects, 
     getProjectDetails,
     createProject,
-    updateProject
+    updateProject,
+    addVolunteer,
+    removeVolunteer,
+    isUserVolunteering
 } from '../models/projects.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
@@ -55,9 +58,12 @@ const showProjectDetailsPage = async (req, res, next) => {
         }
 
         const categories = await getCategoriesByProjectId(projectId);
+        const isVolunteering = req.session?.user
+            ? await isUserVolunteering(req.session.user.user_id, projectId)
+            : false;
         const title = project.title;
 
-        res.render('project', { title, project, categories });
+        res.render('project', { title, project, categories, isVolunteering });
     } catch (err) {
         next(err);
     }
@@ -134,6 +140,77 @@ const processEditProjectForm = async (req, res, next) => {
     }
 };
 
+/**
+ * Adds the logged-in user as a volunteer for the specified project
+ */
+const processAddVolunteer = async (req, res, next) => {
+    try {
+        const projectId = parseInt(req.params.id, 10);
+        if (Number.isNaN(projectId)) {
+            const err = new Error('Project Not Found');
+            err.status = 404;
+            return next(err);
+        }
+
+        const project = await getProjectDetails(projectId);
+        if (!project) {
+            const err = new Error('Project Not Found');
+            err.status = 404;
+            return next(err);
+        }
+
+        const userId = req.session.user.user_id;
+        const added = await addVolunteer(userId, projectId);
+
+        if (added) {
+            req.flash('success', `You have signed up to volunteer for "${project.title}"!`);
+        } else {
+            req.flash('info', `You are already volunteering for "${project.title}".`);
+        }
+
+        res.redirect(`/project/${projectId}`);
+    } catch (err) {
+        next(err);
+    }
+};
+
+/**
+ * Removes the logged-in user as a volunteer from the specified project
+ */
+const processRemoveVolunteer = async (req, res, next) => {
+    try {
+        const projectId = parseInt(req.params.id, 10);
+        if (Number.isNaN(projectId)) {
+            const err = new Error('Project Not Found');
+            err.status = 404;
+            return next(err);
+        }
+
+        const project = await getProjectDetails(projectId);
+        if (!project) {
+            const err = new Error('Project Not Found');
+            err.status = 404;
+            return next(err);
+        }
+
+        const userId = req.session.user.user_id;
+        const removed = await removeVolunteer(userId, projectId);
+
+        if (removed) {
+            req.flash('success', `You have been removed as a volunteer from "${project.title}".`);
+        } else {
+            req.flash('info', `You are not currently volunteering for "${project.title}".`);
+        }
+
+        if (req.query.redirect === 'dashboard') {
+            return res.redirect('/dashboard');
+        }
+        res.redirect(`/project/${projectId}`);
+    } catch (err) {
+        next(err);
+    }
+};
+
 export { 
     showProjectsPage, 
     showProjectDetailsPage,
@@ -141,5 +218,7 @@ export {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
+    processAddVolunteer,
+    processRemoveVolunteer,
     projectValidation
 };

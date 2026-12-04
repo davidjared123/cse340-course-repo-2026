@@ -1,29 +1,56 @@
 <%- include('partials/header') %>
     <main>
-        <h1><%= project.title %></h1>
-        <p><%= project.description %></p>
-        <p><strong>Date:</strong> <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) %></p>
-        <p><strong>Location:</strong> <%= project.location %></p>
-        <p><strong>Partner Organization:</strong> <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></p>
+        <div class="detail-container">
+            <h1><%= project.title %></h1>
+            <p class="detail-description"><%= project.description %></p>
 
-        <% if (typeof user !== 'undefined' && user && user.role_name === 'admin') { %>
-            <p>
-                <a href="/edit-project/<%= project.project_id %>" class="action-btn">Edit Project</a>
-                <a href="/assign-categories/<%= project.project_id %>" class="action-btn">Edit Categories</a>
-            </p>
-        <% } %>
+            <div class="detail-meta">
+                <p><strong>Date:</strong> <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) %></p>
+                <p><strong>Location:</strong> <%= project.location %></p>
+                <p><strong>Partner Organization:</strong> <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></p>
+            </div>
 
-        <h3>Categories</h3>
-        <% if (categories && categories.length > 0) { %>
-            <ul class="category-tags">
-                <% categories.forEach(category => { %>
-                    <li>
-                        <a href="/category/<%= category.category_id %>"><%= category.name %></a>
-                    </li>
-                <% }); %>
-            </ul>
-        <% } else { %>
-            <p>No categories assigned to this project.</p>
-        <% } %>
+            <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn && user) { %>
+                <section class="volunteer-box">
+                    <% if (typeof isVolunteering !== 'undefined' && isVolunteering) { %>
+                        <p class="volunteer-status">
+                            <span class="badge badge-volunteer">Volunteering</span>
+                            You are volunteering for this project.
+                        </p>
+                        <div class="volunteer-actions">
+                            <a href="/project/<%= project.project_id %>/unvolunteer" class="action-btn btn-danger">Remove Myself as Volunteer</a>
+                            <a href="/dashboard" class="action-btn btn-secondary">View My Dashboard</a>
+                        </div>
+                    <% } else { %>
+                        <p class="volunteer-prompt">Interested in helping with this service opportunity?</p>
+                        <div class="volunteer-actions">
+                            <a href="/project/<%= project.project_id %>/volunteer" class="action-btn btn-volunteer">Volunteer for this Project</a>
+                        </div>
+                    <% } %>
+                </section>
+            <% } %>
+
+            <% if (typeof user !== 'undefined' && user && user.role_name === 'admin') { %>
+                <div class="admin-actions">
+                    <a href="/edit-project/<%= project.project_id %>" class="action-btn">Edit Project</a>
+                    <a href="/assign-categories/<%= project.project_id %>" class="action-btn">Edit Categories</a>
+                </div>
+            <% } %>
+
+            <section class="categories-section">
+                <h3>Categories</h3>
+                <% if (categories && categories.length > 0) { %>
+                    <ul class="category-tags">
+                        <% categories.forEach(category => { %>
+                            <li>
+                                <a href="/category/<%= category.category_id %>"><%= category.name %></a>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>No categories assigned to this project.</p>
+                <% } %>
+            </section>
+        </div>
     </main>
 <%- include('partials/footer') %>

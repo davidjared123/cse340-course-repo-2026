@@ -6,6 +6,7 @@ import {
     getAllUsers,
     authenticateUser 
 } from '../models/users.js';
+import { getVolunteeredProjects } from '../models/projects.js';
 
 // Validation rules for user registration
 const registrationValidation = [
@@ -128,11 +129,19 @@ const processLogout = (req, res) => {
 /**
  * Display user dashboard (protected route)
  */
-const showDashboard = (req, res) => {
-    res.render('dashboard', { 
-        title: 'Dashboard',
-        user: req.session.user 
-    });
+const showDashboard = async (req, res, next) => {
+    try {
+        const user = req.session.user;
+        const volunteeredProjects = await getVolunteeredProjects(user.user_id);
+
+        res.render('dashboard', { 
+            title: 'Dashboard',
+            user,
+            volunteeredProjects
+        });
+    } catch (err) {
+        next(err);
+    }
 };
 
 /**
